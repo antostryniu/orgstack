@@ -1,0 +1,26 @@
+[tools]
+go = "1.27"
+
+[tasks.test]
+description = "Library test suite (sqlite in-memory, no dependencies)"
+run = "go test ./... -count=1"
+
+[tasks.test-race]
+description = "Test suite with the race detector"
+run = "go test -race ./... -count=1"
+
+[tasks.test-pg]
+description = "Suite against your own Postgres (set DATABASE_URL first)"
+run = "test -n \"$DATABASE_URL\" || (echo 'set DATABASE_URL, e.g. from an app checkout with pg:up' && exit 1); go test ./... -count=1"
+
+[tasks.vet]
+description = "Go vet"
+run = "go vet ./..."
+
+[tasks.fmt]
+description = "Format check"
+run = "gofmt -l ."
+
+[tasks.check]
+description = "Format, vet, and full test suite"
+depends = ["fmt", "vet", "test"]
